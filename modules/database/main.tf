@@ -1,32 +1,28 @@
 resource "aws_rds_cluster" "aurora_serverless" {
   cluster_identifier      = var.cluster_identifier
   engine                  = "aurora-postgresql"
-  engine_mode             = "provisioned"
+  engine_mode             = "provisioned" # still required, but serverless scaling is enabled
   engine_version          = var.engine_version
   database_name           = var.database_name
   master_username         = var.master_username
   master_password         = random_password.master_password.result
-  enable_http_endpoint    = true
+  enable_http_endpoint    = true # enables Data API
   skip_final_snapshot     = true
   apply_immediately       = true
 
   allow_major_version_upgrade = true
 
+  # Serverless v2 scaling config
   serverlessv2_scaling_configuration {
-    max_capacity             = var.max_capacity
-    min_capacity             = var.min_capacity
+    max_capacity = var.max_capacity
+    min_capacity = var.min_capacity
   }
 
   vpc_security_group_ids = [aws_security_group.aurora_sg.id]
   db_subnet_group_name   = aws_db_subnet_group.aurora.name
 }
 
-resource "aws_rds_cluster_instance" "aurora_instance" {
-  cluster_identifier = aws_rds_cluster.aurora_serverless.id
-  instance_class     = "db.t3.medium"
-  engine             = aws_rds_cluster.aurora_serverless.engine
-  engine_version     = aws_rds_cluster.aurora_serverless.engine_version
-}
+# 🔴 Removed aws_rds_cluster_instance – not needed for Aurora Serverless v2
 
 resource "aws_db_subnet_group" "aurora" {
   name       = "${var.cluster_identifier}-subnet-group"
@@ -61,14 +57,15 @@ resource "aws_security_group" "aurora_sg" {
   }
 }
 
-# New resources for secret management
+# Random password for master user
 resource "random_password" "master_password" {
   length  = 16
   special = true
 }
 
+# Secrets Manager storage
 resource "aws_secretsmanager_secret" "aurora_secret" {
-  name = "${var.cluster_identifier}"
+  name                   = "${var.cluster_identifier}"
   recovery_window_in_days = 0
 }
 

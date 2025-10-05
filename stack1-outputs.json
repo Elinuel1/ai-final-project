@@ -1,0 +1,69 @@
+{
+  "aurora_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:rds:us-east-1:629843009214:cluster:my-aurora-serverless"
+  },
+  "aurora_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "my-aurora-serverless.cluster-c2j222y6gdzk.us-east-1.rds.amazonaws.com"
+  },
+  "db_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "my-aurora-serverless.cluster-c2j222y6gdzk.us-east-1.rds.amazonaws.com"
+  },
+  "db_reader_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "my-aurora-serverless.cluster-ro-c2j222y6gdzk.us-east-1.rds.amazonaws.com"
+  },
+  "private_subnet_ids": {
+    "sensitive": false,
+    "type": [
+      "tuple",
+      [
+        "string",
+        "string",
+        "string"
+      ]
+    ],
+    "value": [
+      "subnet-0096dba555dca0f9d",
+      "subnet-0c60127b7d202d0b8",
+      "subnet-026b6d758db95e9f3"
+    ]
+  },
+  "public_subnet_ids": {
+    "sensitive": false,
+    "type": [
+      "tuple",
+      [
+        "string",
+        "string",
+        "string"
+      ]
+    ],
+    "value": [
+      "subnet-01b64ce265272937b",
+      "subnet-02204e04ae787ce0b",
+      "subnet-0717353cc3d0ca48c"
+    ]
+  },
+  "rds_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:us-east-1:629843009214:secret:my-aurora-serverless-FCA4Xh"
+  },
+  "s3_bucket_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:s3:::eli093-bedrock-kb-629843009214"
+  },
+  "vpc_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "vpc-0e248d56f24bdc37c"
+  }
+}

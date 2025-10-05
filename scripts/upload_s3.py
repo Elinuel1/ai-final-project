@@ -23,18 +23,18 @@ def upload_files_to_s3(folder_path, bucket_name, prefix=""):
             try:
                 # Upload the file to S3
                 s3_client.upload_file(local_path, bucket_name, s3_key)
-                print(f"Successfully uploaded {relative_path} to {bucket_name}/{s3_key}")
+                print(f"✅ Successfully uploaded {relative_path} to {bucket_name}/{s3_key}")
             except ClientError as e:
-                print(f"Error uploading {relative_path}: {e}")
+                print(f"❌ Error uploading {relative_path}: {e}")
 
 if __name__ == "__main__":
-    # Folder path
-    folder_path = "spec-sheets"
-    
-    # S3 bucket name
-    bucket_name = "bedrock-kb-975050171524"  # Replace with your actual bucket name
-    
-    # S3 prefix (optional)
-    prefix = "spec-sheets" 
-    
+    # Use environment variables if available, otherwise defaults
+    folder_path = os.environ.get("FOLDER_PATH", "/mnt/c/Users/Eli/Desktop/resumes")
+    bucket_name = os.environ.get("BUCKET_NAME", "eli093-bedrock-kb-629843009214")
+    prefix = os.environ.get("S3_PREFIX", "resumes")
+
+    print(f"📂 Uploading from: {folder_path}")
+    print(f"🪣 Bucket: {bucket_name}")
+    print(f"📌 Prefix: {prefix}")
+
     upload_files_to_s3(folder_path, bucket_name, prefix)
